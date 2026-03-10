@@ -27,7 +27,14 @@ function TestimonialPage() {
       role: "Property Developer",
       text: "The system works perfectly and the after-sales support has been outstanding.",
       img: "https://randomuser.me/api/portraits/men/75.jpg"
+    },
+    {
+      name: "Emma Twice",
+      role: "Homeowner",
+      text: "The installation was quick and the results were immediate. My electricity bills are nearly cut in half.",
+      img: "https://randomuser.me/api/portraits/women/65.jpg"
     }
+
   ];
 
   return (

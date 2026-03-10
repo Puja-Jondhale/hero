@@ -23,12 +23,29 @@
 }
 
 .future-btn{
-  background:#1f1f1f;
+   background-color: black;
+  color: white;
+
+  border: none;
+  padding: 10px 24px;
+  border-radius: 25px;
+
+  cursor: pointer;
+  margin-top: 15px;
+  font-weight: 500;
+
+  display: inline-block;   /* important */
+  white-space: nowrap; 
+    width: fit-content;
+  background:black;
   color:white;
   border:none;
   padding:12px 28px;
-  font-size:16px;
+  border-radius:30px;
+  font-weight:500;
   cursor:pointer;
+  white-space:nowrap;
+  width:fit-content;
 }
 
 .future-btn:hover{

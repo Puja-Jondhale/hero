@@ -1,106 +1,136 @@
-.process-section{
-  padding:80px 8%;
-  background:#f6f4ef;
-  font-family:Arial, Helvetica, sans-serif;
+.process-section {
+  background: #f5f1ea;
+  padding: 80px 8%;
+  font-family: 'Arial', sans-serif;
+  color: #1a1a1a;
 }
 
-/* header */
-
-.process-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  margin-bottom:50px;
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: left;
 }
 
-.process-header h1{
-  font-size:48px;
-  font-weight:600;
-  line-height:1.2;
-  color:#222;
+.process-title {
+  font-size: 36px;
+  margin-bottom: 10px;
+  font-weight: 700;
 }
 
-.process-header p{
-  max-width:400px;
-  color:#555;
-  font-size:16px;
+.process-subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 40px;
 }
 
-.scroll-text{
-  display:block;
-  margin-top:10px;
-  font-size:14px;
-  color:#444;
+/* New wrapper for hiding overflow */
+.process-cards-wrapper {
+  overflow: hidden;
+  /* full width so it fills container */
+  width: 100%;
 }
 
-/* cards */
-
-.process-cards{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+/* This container will scroll from right to left */
+.process-cards {
+  display: flex;
+  gap: 20px;
+  /* Prevent wrapping to keep cards in one row */
+  flex-wrap: nowrap;
+  animation: slide-left 20s linear infinite;
 }
 
-.card{
-  padding:40px;
-  border-radius:4px;
-  transition:0.3s;
+/* Each Card */
+.process-card {
+  background: #fcfaf5;
+  flex: 0 0 280px; /* fixed width for smooth animation */
+  padding: 30px 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.05);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.card h2{
-  font-size:24px;
-  margin-bottom:15px;
+/* On hover: dark background, white text */
+.process-card:hover {
+  background: #1e1e1e;
+  color: white;
 }
 
-.card p{
-  font-size:15px;
-  color:#666;
-  margin-bottom:20px;
+/* Titles & description inherit color on hover */
+.process-card:hover .process-card-title,
+.process-card:hover .process-card-desc {
+  color: inherit;
 }
 
-/* tags */
-
-.tags span{
-  border:1px solid #ccc;
-  padding:6px 12px;
-  margin-right:10px;
-  font-size:13px;
-  border-radius:4px;
+/* Title */
+.process-card-title {
+  font-size: 22px;
+  margin-bottom: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  transition: color 0.3s ease;
 }
 
-/* light card */
-
-.card.light{
-  background:white;
-  color:#222;
+/* Description */
+.process-card-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555;
+  margin-bottom: 25px;
+  transition: color 0.3s ease;
 }
 
-/* dark card */
-
-.card.dark{
-  background:#222;
-  color:white;
+/* Buttons container */
+.process-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.card.dark p{
-  color:#ccc;
+/* Buttons */
+.process-btn {
+  border: 1px solid #999;
+  background: transparent;
+  color: #1a1a1a;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.card.dark .tags span{
-  border:1px solid #555;
+/* On hover card, buttons invert colors */
+.process-card:hover .process-btn {
+  background: white;
+  color: #1e1e1e;
+  border-color: white;
 }
 
-/* responsive */
-
-@media(max-width:900px){
-
-  .process-header{
-    flex-direction:column;
-    gap:20px;
+/* Animation: moves the cards container left by 50% (the duplicated width) */
+@keyframes slide-left {
+  0% {
+    transform: translateX(0);
   }
-
-  .process-cards{
-    grid-template-columns:1fr;
+  100% {
+    transform: translateX(-50%);
   }
+}
 
+/* Responsive - stack cards vertically on smaller screens and remove animation */
+@media (max-width: 900px) {
+  .process-cards-wrapper {
+    overflow: visible;
+  }
+  .process-cards {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .process-card {
+    flex: 1 1 100%;
+    margin-bottom: 20px;
+  }
 }

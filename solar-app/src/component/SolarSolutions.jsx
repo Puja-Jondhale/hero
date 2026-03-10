@@ -4,7 +4,7 @@ import "./SolarSolutions.css";
 function SolarSolutions() {
   return (
     <section className="solar-solutions">
-      <div className="overlay">
+      <div className="solutions-overlay">
         <div className="solar-header">
           <h1>Our Solar Solutions</h1>
           <p>

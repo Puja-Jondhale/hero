@@ -3,6 +3,7 @@
   padding:80px 8%;
   background:#1f1f1f;
   font-family:Arial, Helvetica, sans-serif;
+  overflow:hidden;
 }
 
 .trusted-container{
@@ -18,16 +19,23 @@
   font-weight:500;
 }
 
-/* brand logos row */
+/* MARQUEE CONTAINER */
 
-.brand-row{
-  display:flex;
-  justify-content:center;
-  gap:25px;
-  flex-wrap:wrap;
+.brand-marquee{
+  overflow:hidden;
+  width:100%;
 }
 
-/* card */
+/* TRACK */
+
+.brand-track{
+  display:flex;
+  gap:25px;
+  width:max-content;
+  animation:marquee 15s linear infinite;
+}
+
+/* BRAND CARD */
 
 .brand-card{
   background:#2b2b2b;
@@ -40,16 +48,32 @@
   transition:0.3s;
 }
 
+/* HOVER */
+
 .brand-card:hover{
   background:#3a3a3a;
   transform:translateY(-5px);
 }
 
-/* responsive */
+/* RIGHT → LEFT ANIMATION */
+
+@keyframes marquee {
+
+  0%{
+    transform:translateX(0);
+  }
+
+  100%{
+    transform:translateX(-50%);
+  }
+
+}
+
+/* RESPONSIVE */
 
 @media(max-width:900px){
 
-  .brand-row{
+  .brand-track{
     gap:15px;
   }
 

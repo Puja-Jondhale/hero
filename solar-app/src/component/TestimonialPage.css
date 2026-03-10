@@ -23,11 +23,15 @@
   border-radius:8px;
   position:relative;
   text-align:left;
+  transition:0.3s;
 }
 
-.card.dark{
+/* MOUSE HOVER CHANGE COLOR */
+
+.card:hover{
   background:#1e1e1e;
   color:white;
+  transform:translateY(-6px);
 }
 
 .avatar{

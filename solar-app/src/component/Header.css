@@ -41,12 +41,15 @@ gap:10px;
 }
 
 .contact{
-background:rgb(17, 15, 15);
-border:none;
+background:transparent;
+border:1px solid white;
 padding:8px 18px;
 border-radius:20px;
+color:white;
 cursor:pointer;
 }
+
+
 
 .register{
 background:transparent;
